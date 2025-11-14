@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBLK - Future Business Leaders of Kuwait</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            line-height: 1.8;
+        }
+
+        .hero .school {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #ff6b00;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: #ff8c00;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: #ff8c00;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* What We Do Section */
+        .activities {
+            background: #fff8f0;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b00;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .activity-item:hover {
+            box-shadow: 0 6px 25px rgba(255, 107, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .activity-item h3 {
+            color: #ff8c00;
+            margin-bottom: 1rem;
+        }
+
+        /* Impact Section */
+        .impact {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: white;
+        }
+
+        .impact h2 {
+            color: white;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Model Business Section */
+        .model-business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .business-card {
+            background: linear-gradient(135deg, #fffaf5, #fff0e0);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .business-card h3 {
+            color: #ff8c00;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .business-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .business-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .business-card li:before {
+            content: "→";
+            color: #ff6b00;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Join Section */
+        .join {
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .join p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#activities">What We Do</a></li>
+            <li><a href="#impact">Our Impact</a></li>
+            <li><a href="#model-business">Model Business</a></li>
+            <li><a href="#join">Join Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>FBLK</h1>
+        <div class="subtitle">Future Business Leaders of Kuwait</div>
+        <p>A student-led club dedicated to inspiring and preparing the next generation of entrepreneurs, innovators, and business leaders. Join us to develop key skills in leadership, finance, and management through hands-on experience and real-world projects.</p>
+        <div class="school">📍 American International School (AIS)</div>
+        <a href="#join" class="cta-button">Become a Member</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About FBLK</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <h3>Our Mission</h3>
+                <p>To inspire and prepare the next generation of entrepreneurs, innovators, and business leaders through practical experience and collaborative learning.</p>
+            </div>
+            <div class="about-card">
+                <h3>Our Vision</h3>
+                <p>Building a community of ambitious students who explore the world of business, share ideas, and gain confidence for future careers in the global marketplace.</p>
+            </div>
+            <div class="about-card">
+                <h3>Our Values</h3>
+                <p>Leadership, Innovation, Collaboration, Excellence, and Entrepreneurial Spirit guide everything we do at FBLK.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section id="activities" class="activities">
+        <h2>What We Do</h2>
+        <div class="activity-grid">
+            <div class="activity-item">
+                <h3>Interactive Workshops</h3>
+                <p>We conduct hands-on workshops covering essential business topics including financial literacy, marketing strategies, product development, and entrepreneurial mindset building. Our workshops feature industry professionals and successful entrepreneurs sharing real-world insights.</p>
+            </div>
+            <div class="activity-item">
+                <h3>Team Projects</h3>
+                <p>Members collaborate on real-world business projects, from creating business plans to launching mini-ventures. These projects develop teamwork, problem-solving, and practical business skills that prepare students for future careers.</p>
+            </div>
+            <div class="activity-item">
+                <h3>Case Study Analysis</h3>
+                <p>We dive deep into real business case studies from successful companies and startups. Members analyze strategies, identify challenges, and propose solutions, developing critical thinking and strategic planning skills.</p>
+            </div>
+            <div class="activity-item">
+                <h3>Networking Events</h3>
+                <p>Regular networking sessions connect our members with business professionals, entrepreneurs, and alumni. These events open doors to mentorship opportunities, internships, and valuable industry connections.</p>
+            </div>
+            <div class="activity-item">
+                <h3>Guest Speaker Series</h3>
+                <p>We host accomplished business leaders, startup founders, and industry experts who share their journeys, lessons learned, and advice for aspiring entrepreneurs.</p>
+            </div>
+            <div class="activity-item">
+                <h3>Business Competitions</h3>
+                <p>Members participate in pitch competitions, business plan contests, and innovation challenges. These competitions provide real experience in presenting ideas and competing in the business world.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="impact">
+        <h2>Our Impact</h2>
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 1rem;">FBLK has made a significant difference in our members' entrepreneurial journey and business acumen.</p>
+        <div class="impact-stats">
+            <div class="stat-card">
+                <div class="stat-number">20%</div>
+                <div class="stat-label">Reduction in Business Expenses</div>
+                <p style="margin-top: 1rem; font-size: 0.95rem;">Through our cost-optimization workshops and resource-sharing programs, members have decreased their business expenses by an average of 20% without compromising quality or output.</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Active Members</div>
+                <p style="margin-top: 1rem; font-size: 0.95rem;">Our growing community of passionate students is building valuable business skills and connections for their future careers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Business Section -->
+    <section id="model-business">
+        <h2>Model Business Activities</h2>
+        <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">Experience entrepreneurship firsthand through our comprehensive model business programs where you'll build, manage, and grow real business ventures.</p>
+        <div class="model-business-grid">
+            <div class="business-card">
+                <h3>StartUp Simulator</h3>
+                <p>Launch your own simulated startup from scratch! This 8-week program guides members through:</p>
+                <ul>
+                    <li>Market research and opportunity identification</li>
+                    <li>Business model development</li>
+                    <li>Financial planning and budgeting</li>
+                    <li>Product/service development</li>
+                    <li>Marketing and sales strategies</li>
+                    <li>Pitch presentations to mock investors</li>
+                </ul>
+            </div>
+            <div class="business-card">
+                <h3>E-Commerce Challenge</h3>
+                <p>Build and operate a real online store with actual products! Members learn:</p>
+                <ul>
+                    <li>E-commerce platform setup and management</li>
+                    <li>Digital marketing and social media promotion</li>
+                    <li>Inventory management and supply chain basics</li>
+                    <li>Customer service and relationship management</li>
+                    <li>Data analytics and performance tracking</li>
+                    <li>Scaling strategies for online businesses</li>
+                </ul>
+            </div>
+            <div class="business-card">
+                <h3>Consulting Bootcamp</h3>
+                <p>Work as a consulting team for local small businesses! This program includes:</p>
+                <ul>
+                    <li>Business problem diagnosis and analysis</li>
+                    <li>Strategic recommendations development</li>
+                    <li>Client presentation skills</li>
+                    <li>Implementation planning</li>
+                    <li>Impact measurement and reporting</li>
+                    <li>Professional communication skills</li>
+                </ul>
+            </div>
+            <div class="business-card">
+                <h3>Investment Portfolio Game</h3>
+                <p>Manage a virtual investment portfolio and learn financial markets! Features:</p>
+                <ul>
+                    <li>Stock market analysis and research</li>
+                    <li>Portfolio diversification strategies</li>
+                    <li>Risk management techniques</li>
+                    <li>Trading simulations with real market data</li>
+                    <li>Financial reporting and analysis</li>
+                    <li>Competitive leaderboards and awards</li>
+                </ul>
+            </div>
+            <div class="business-card">
+                <h3>Social Enterprise Project</h3>
+                <p>Create a business that makes a positive social impact! Members explore:</p>
+                <ul>
+                    <li>Social problem identification</li>
+                    <li>Sustainable business model creation</li>
+                    <li>Community engagement strategies</li>
+                    <li>Impact measurement and reporting</li>
+                    <li>Grant writing and fundraising</li>
+                    <li>Scaling social impact initiatives</li>
+                </ul>
+            </div>
+            <div class="business-card">
+                <h3>Pop-Up Market Experience</h3>
+                <p>Plan and execute real pop-up market events! This hands-on program covers:</p>
+                <ul>
+                    <li>Event planning and logistics</li>
+                    <li>Vendor coordination and management</li>
+                    <li>Marketing and promotion campaigns</li>
+                    <li>On-site operations and customer service</li>
+                    <li>Financial management and profit analysis</li>
+                    <li>Post-event evaluation and learning</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section id="join" class="join">
+        <h2>Join FBLK Today</h2>
+        <p>Ready to take the next step in your entrepreneurial journey? Join a community of ambitious students who are building the skills, connections, and confidence to succeed in the business world.</p>
+        <p>Whether you're interested in starting your own venture, developing leadership skills, or exploring career opportunities in business, FBLK provides the platform, resources, and support you need to thrive.</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PXRvqnIIIk-rH4vwj2Yd30JN2x7Iw9pHkoVqoeFwT95UN1EzNkI4OU9VUUNXTzZDM0pCQ1cwTlZUSS4u" class="cta-button" target="_blank">Apply Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Future Business Leaders of Kuwait (FBLK). All rights reserved.</p>
+        <p>Empowering the next generation of business leaders.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
